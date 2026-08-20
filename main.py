@@ -11,6 +11,7 @@ bundle = OKFBundle(BUNDLE_PATH)
 
 @mcp.tool
 def okf_read_concept(concept_id: str) -> str:
+    """Read the full content of a single concept by its id (e.g. "tables/users")."""
     c = bundle.get(concept_id)
     if not c:
         return f"No concept found with id '{concept_id}'. Try okf_list_concepts."
@@ -19,11 +20,13 @@ def okf_read_concept(concept_id: str) -> str:
 
 @mcp.tool
 def okf_list_concepts() -> str:
+    """List the ids of every concept in the bundle."""
     return "\n".join(bundle.list_ids())
 
 
 @mcp.tool
 def okf_get_links(concept_id: str) -> str:
+    """List the concepts that a given concept links to."""
     neighbors = bundle.neighbors(concept_id)
     if not neighbors:
         return f"'{concept_id}' has no outgoing links, or does not exist."
@@ -32,6 +35,7 @@ def okf_get_links(concept_id: str) -> str:
 
 @mcp.tool
 def okf_find_by_tag(tag: str) -> str:
+    """Find concepts tagged with a given tag."""
     matches = bundle.by_tag(tag)
     if not matches:
         return f"No concepts tagged '{tag}'."
@@ -40,6 +44,7 @@ def okf_find_by_tag(tag: str) -> str:
 
 @mcp.tool
 def okf_find_by_type(type_: str) -> str:
+    """Find concepts of a given type."""
     matches = bundle.by_type(type_)
     if not matches:
         return f"No concepts of type '{type_}'."
